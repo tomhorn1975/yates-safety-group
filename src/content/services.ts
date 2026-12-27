@@ -167,7 +167,7 @@ export const services: Service[] = [
       "Close the gap between written programs and field reality through leadership coaching, accountability strategies, and culture improvement.",
     summary:
       "Culture is what people do when nobody is watching. We coach supervisors and leaders on how to make safety part of how the work gets run, not an extra thing on the side of it.",
-    image: "/images/service-06-safety-culture-leadership-coaching.png",
+    image: "/images/service-06-safety-culture-leadership-coaching.jpg",
     imageAlt: "A toolbox talk crew huddle with construction workers in hard hats and high-visibility vests",
     who: "Owners, superintendents, and foremen who want safety to be something their crews believe in, not just something they are told to do.",
     gets: [
