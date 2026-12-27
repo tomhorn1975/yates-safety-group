@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — approved color scheme matching YSG marketing */
+  --color-ink: #003478;       /* Dark Cobalt — headlines, nav, footer bg, dark sections */
+  --color-navy: #003478;      /* Dark Cobalt — links, active states */
+  --color-navy-deep: #002560; /* Darker cobalt for hover states */
+  --color-red: #A6192E;       /* Cardinal Red — primary CTA and selective emphasis */
+  --color-red-deep: #8B1526;  /* Cardinal Red hover */
+  --color-paper: #FFFFFF;     /* White — main background */
+  --color-white: #ffffff;
+  --color-concrete: #EEF0F2;  /* Light silver-gray for subtle bg areas */
+  --color-line: #C0C5CB;      /* Silver — borders and dividers */
+  --color-steel: #71797E;     /* Steel Gray — secondary labels */
+  --color-steel-light: #9EA5AA;
+  --color-gunmetal: #343A40;  /* Gunmetal — body text and neutral dark elements */
+
+  /* Typography: Source Sans Pro throughout (headings and body). Brand: Archivo for the YATES wordmark only. */
+  --font-display: var(--font-source), "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-source), "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-gunmetal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-feature-settings: "kern", "liga";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-navy); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible { outline-color: #fff; }
+  img { max-width: 100%; }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+
+  /* Small tracked caps used for eyebrows and spec labels */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.45;
+    color: var(--color-steel);
+  }
+  .label-red { color: var(--color-red); }
+  .on-dark .label { color: rgba(255,255,255,0.7); }
+
+  .h-display {
+    font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+  }
+  .h-section {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  .lede {
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+    line-height: 1.55;
+    color: var(--color-steel);
+    max-width: 38rem;
+  }
+  .on-dark .lede { color: rgba(255,255,255,0.78); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
+    transition: background-color .18s, color .18s, border-color .18s;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-primary { background: var(--color-red); color: #fff; }
+  .btn-primary:hover { background: var(--color-red-deep); }
+  .btn-dark { background: var(--color-ink); color: #fff; }
+  .btn-dark:hover { background: var(--color-navy-deep); }
+  .btn-outline { border: 1.5px solid currentColor; color: var(--color-ink); }
+  .btn-outline:hover { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
+  .on-dark .btn-outline { color: #fff; }
+  .on-dark .btn-outline:hover { background: #fff; color: var(--color-ink); border-color: #fff; }
+
+  /* Text link with arrow whose underline grows on hover */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--color-navy);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size .25s ease, color .18s;
+    padding-bottom: 2px;
+  }
+  .link-arrow:hover { background-size: 100% 1.5px; }
+  .link-arrow svg { transition: transform .2s; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+  .group:hover .link-arrow { background-size: 100% 1.5px; }
+  .group:hover .link-arrow svg { transform: translateX(3px); }
+  .on-dark .link-arrow { color: #fff; }
+
+  .rule { border: 0; border-top: 1px solid var(--color-line); }
+  .on-dark .rule { border-top-color: rgba(255,255,255,0.16); }
+
+  /* Scroll reveal — content is always visible without JS */
+  .reveal-pre { opacity: 0; transform: translateY(10px); }
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Print: toolbox-talk friendly */
+  @media print {
+    header, footer, .no-print { display: none !important; }
+    body { background: #fff; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-pre { opacity: 1; transform: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

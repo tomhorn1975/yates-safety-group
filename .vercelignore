@@ -1,0 +1,6 @@
+.claude
+.dev.log
+*.log
+assets-source
+.env*
+ysg-website-builder-prompt.md
